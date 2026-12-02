@@ -1,12 +1,27 @@
 name: Publish
 
 on:
-  release:
-    types: [published]
   push:
+    branches:
+      - main
+      - beta
+      - alpha
     tags:
       - "v*"
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      dist-tag:
+        description: "npm dist-tag to publish under"
+        required: false
+        default: latest
+        type: choice
+        options:
+          - latest
+          - beta
+          - alpha
+          - next
 
 concurrency:
   group: publish-${{ github.ref }}
@@ -55,7 +70,48 @@ jobs:
           fi
           echo "Version ${pkg_version} matches tag ${GITHUB_REF_NAME}"
 
+      - name: Determine npm dist-tag
+        id: dist
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DIST_TAG: ${{ inputs.dist-tag }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_DIST_TAG" ]; then
+            dist_tag="$INPUT_DIST_TAG"
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            if [[ "${GITHUB_REF_NAME#v}" == *-* ]]; then
+              dist_tag="next"
+            else
+              dist_tag="latest"
+            fi
+          else
+            case "$GITHUB_REF_NAME" in
+              main) dist_tag="latest" ;;
+              beta) dist_tag="beta" ;;
+              alpha) dist_tag="alpha" ;;
+              *) dist_tag="latest" ;;
+            esac
+          fi
+
+          version="$(node -p "require('./package.json').version")"
+          echo "tag=$dist_tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Publishing @raiton/auth@$version with dist-tag '$dist_tag'"
+
+      - name: Check if version is already published
+        id: check
+        env:
+          VERSION: ${{ steps.dist.outputs.version }}
+        run: |
+          if npm view "@raiton/auth@$VERSION" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Version $VERSION is already published on npm, skipping."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish
-        run: npm publish --access public --provenance
+        if: steps.check.outputs.exists != 'true'
+        run: npm publish --access public --provenance --tag "${{ steps.dist.outputs.tag }}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
