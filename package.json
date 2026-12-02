@@ -1,0 +1,53 @@
+{
+  "name": "@raiton/auth",
+  "version": "0.1.0",
+  "description": "Identité, organisations et contrôle d'accès pour le framework Raiton.",
+  "type": "module",
+  "main": "./source/index.ts",
+  "types": "./source/index.ts",
+  "bin": {
+    "raiton-auth": "./source/bin/index.ts"
+  },
+  "exports": {
+    ".": "./source/index.ts",
+    "./core": "./source/index.ts",
+    "./contracts": "./source/contracts.ts",
+    "./plugin": "./source/plugin.ts",
+    "./cli": "./source/bin/index.ts",
+    "./commands/*": "./source/commands/*.ts",
+    "./http/contracts": "./source/http/contracts.ts",
+    "./persistence": "./source/persistence/generator.ts",
+    "./commands/definitions": "./source/commands/definitions.ts"
+  },
+  "raiton": {
+    "cli": "./main.console.ts",
+    "artifacts": "./source/artifacts.ts"
+  },
+  "files": [
+    "source",
+    "main.console.ts",
+    "README.md",
+    "docs"
+  ],
+  "scripts": {
+    "test": "bun test tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "commander": "^14.0.2",
+    "inquirer": "^14.3.1",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^5.9.3",
+    "raiton": "6.19.0-beta.39"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "raiton": "^6.19.0-beta.39"
+  }
+}
