@@ -35,6 +35,8 @@ jobs:
   publish:
     name: Publish to npm
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.check.outputs.exists != 'true' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -115,3 +117,73 @@ jobs:
         run: npm publish --access public --provenance --tag "${{ steps.dist.outputs.tag }}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  release:
+    name: Create tag and GitHub release
+    needs: publish
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') && needs.publish.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute tag name
+        id: tag
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          prerelease=false
+
+          case "$BRANCH" in
+            main)
+              tag="v${version}"
+              ;;
+            alpha|beta)
+              if [[ "$version" == *-"$BRANCH"* ]]; then
+                tag="v${version}"
+              else
+                tag="v${version}-${BRANCH}.${GITHUB_RUN_NUMBER}"
+              fi
+              prerelease=true
+              ;;
+            *)
+              echo "::error::Unsupported release branch '$BRANCH'"
+              exit 1
+              ;;
+          esac
+
+          # A stable branch can still carry a pre-release version (e.g. rc.1).
+          if [[ "$version" == *-* ]]; then
+            prerelease=true
+          fi
+
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag (prerelease=$prerelease)"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          PRERELEASE: ${{ steps.tag.outputs.prerelease }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::Release $TAG already exists, nothing to do."
+            exit 0
+          fi
+
+          args=(--title "$TAG" --generate-notes)
+          if [ "$PRERELEASE" = "true" ]; then
+            args+=(--prerelease)
+          fi
+
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            gh release create "$TAG" --verify-tag "${args[@]}"
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" "${args[@]}"
+          fi
