@@ -314,24 +314,6 @@ for the detailed contract.
 Optional surfaces (CQRS, queues, GraphQL) delegate to the same services and
 guards; they create neither a second bus nor a second authentication engine.
 
-## SpecKit workflow
-
-The project is initialized with SpecKit (`.specify/`) and the `speckit-*` skills
-are available in `.agents/skills/`.
-
-```bash
-# Next step: plan the foundation
-$speckit-plan specs/001-raiton-auth-foundation
-
-# Then, capability by capability
-$speckit-tasks specs/001-raiton-auth-foundation
-$speckit-implement specs/001-raiton-auth-foundation
-$speckit-analyze specs/001-raiton-auth-foundation
-```
-
-The recommended delivery order is given in
-[`specs/README.md`](./specs/README.md#3-capacités-et-spécifications).
-
 ---
 
 ## Guiding principles

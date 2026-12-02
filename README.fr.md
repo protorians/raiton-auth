@@ -315,24 +315,6 @@ pour le contrat détaillé.
 Les surfaces optionnelles (CQRS, files, GraphQL) délèguent aux mêmes services et
 gardes ; elles ne créent ni second bus, ni second moteur d'authentification.
 
-## Workflow SpecKit
-
-Le projet est initialisé avec SpecKit (`.specify/`) et les compétences `speckit-*` sont
-disponibles dans `.agents/skills/`.
-
-```bash
-# Prochaine étape : planifier le socle
-$speckit-plan specs/001-raiton-auth-foundation
-
-# Puis, capacité par capacité
-$speckit-tasks specs/001-raiton-auth-foundation
-$speckit-implement specs/001-raiton-auth-foundation
-$speckit-analyze specs/001-raiton-auth-foundation
-```
-
-L'ordre de livraison recommandé est indiqué dans
-[`specs/README.md`](./specs/README.md#3-capacités-et-spécifications).
-
 ---
 
 ## Principes directeurs
