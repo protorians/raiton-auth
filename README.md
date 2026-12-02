@@ -1,36 +1,38 @@
 # raiton-auth — `@raiton/auth`
 
-**Module d'identité, d'organisations et d'accès pour le framework Raiton.**
+**Identity, organizations and access module for the Raiton framework.**
 
-> Statut : **implémenté** pour Raiton `6.19.0-beta.39` (API publique).
-> La référence contractuelle reste [`specs/README.md`](./specs/README.md) ;
-> l'implémentation couvre les capacités 001 à 008, le contrat d'adaptateur,
-> l'adaptateur mémoire, les gardes, le CQRS, les jobs, GraphQL optionnel, la
-> génération de persistance et la CLI Raiton. Les capacités sont désignées par
-> leur **nom canonique** (`identity`, `organizations`, `access-control`, …) ;
-> les codes historiques `001` à `007` restent acceptés comme alias.
+**English** | [Français](./README.fr.md)
 
-- **Dépôt / binaire autonome** : `raiton-auth`
-- **Paquet npm** : [`@raiton/auth`](https://www.npmjs.com/package/@raiton/auth)
-- **Commande intégrée au framework** : `bun raiton auth ...`
-- **Framework cible** : Raiton `6.19.0-beta.39` (dernière version publiée) et versions
-  ultérieures compatibles, y compris les surfaces `raiton/auth`, `raiton/cqrs`,
-  `raiton/queues` et `raiton/graphql`, les plugins décorés et la configuration `orm`
+> Status: **implemented** for Raiton `6.19.1-beta.40` (public API).
+> The contractual reference remains [`specs/README.md`](./specs/README.md);
+> the implementation covers capabilities 001 to 008, the adapter contract,
+> the in-memory adapter, guards, CQRS, jobs, optional GraphQL, persistence
+> generation and the Raiton CLI. Capabilities are designated by their
+> **canonical name** (`identity`, `organizations`, `access-control`, …);
+> the historical codes `001` to `007` are still accepted as aliases.
+
+- **Standalone repository / binary**: `raiton-auth`
+- **npm package**: [`@raiton/auth`](https://www.npmjs.com/package/@raiton/auth)
+- **Framework-integrated command**: `bun raiton auth ...`
+- **Target framework**: Raiton `6.19.1-beta.40` (latest published version) and later
+  compatible versions, including the `raiton/auth`, `raiton/cqrs`, `raiton/queues`
+  and `raiton/graphql` surfaces, decorated plugins and the `orm` configuration
 
 ```bash
 bun add @raiton/auth
-# ou
+# or
 npm install @raiton/auth
 ```
 
 ---
 
-## Démarrage rapide
+## Quick start
 
 ```bash
 bun add @raiton/auth
 bun raiton auth init --orm drizzle --dialect postgres --capabilities identity,organizations,access-control --with-persistence
-# ou, sans --capabilities dans un terminal : sélection interactive
+# or, without --capabilities in a terminal: interactive selection
 ```
 
 ```ts
@@ -58,7 +60,7 @@ export AUTH_MFA_PEPPER="change-me"
 export AUTH_EXPORT_SECRET="change-me-too"
 ```
 
-Le package expose aussi une API programmatique :
+The package also exposes a programmatic API:
 
 ```ts
 import {AuthRuntime, createAuthKernel, MemoryAuthAdapter} from "@raiton/auth"
@@ -75,148 +77,152 @@ const session = await auth.identity.signIn({
 })
 ```
 
-L'adaptateur mémoire sert aux tests et au développement. En production, générez
-l'adaptateur de votre ORM avec `generate persistence --all` puis
-`generate adapter`, et montez `AuthPlugin` (ou laissez le bridge de package le
-découvrir via `package.json#raiton.artifacts`).
+The in-memory adapter is intended for tests and development. In production,
+generate your ORM adapter with `generate persistence --all` then
+`generate adapter`, and mount `AuthPlugin` (or let the package bridge discover
+it via `package.json#raiton.artifacts`).
 
-## Objectif
+## Purpose
 
-`@raiton/auth` fournit, sous forme de capacités activables, la gestion complète des
-utilisateurs et des organisations pour une application Raiton :
+`@raiton/auth` provides, as enableable capabilities, complete user and
+organization management for a Raiton application:
 
-- inscription, connexion, sessions, appareils et sécurité du compte ;
-- organisations et multi-tenant optionnel, avec hiérarchie, invitations et clés API ;
-- rôles hiérarchiques et permissions CRUD par domaine, extensibles aux modules métier ;
-- préférences utilisateur et organisation, réglages à portée ;
-- OTP, MFA, WebAuthn et serveur OAuth2/OIDC ;
-- consentements, export/suppression RGPD, audit et activité ;
-- CLI d'initialisation, de génération, de configuration, de diagnostic, de migration et
-  d'administration, conçue sur le système de commandes de Raiton (`RaitonCommand`,
-  `RaitonCommands`, `defineCli` et `main.console.ts`).
+- registration, sign-in, sessions, devices and account security;
+- organizations and optional multi-tenancy, with hierarchy, invitations and API keys;
+- hierarchical roles and per-domain CRUD permissions, extensible to business modules;
+- user and organization preferences, scoped settings;
+- OTP, MFA, WebAuthn and an OAuth2/OIDC server;
+- consents, GDPR export/deletion, audit and activity;
+- an initialization, generation, configuration, diagnostics, migration and
+  administration CLI, built on Raiton's command system (`RaitonCommand`,
+  `RaitonCommands`, `defineCli` and `main.console.ts`).
 
-**Contraintes fondatrices** :
+**Founding constraints**:
 
-- `@raiton/auth` n'impose aucun ORM. L'application choisit son ORM et fournit — ou
-  génère — un adaptateur qui implémente le contrat de persistance.
-- `@raiton/auth` n'implémente pas un second moteur d'authentification de requête. Il
-  s'appuie sur la couche d'authentification de Raiton (`AuthManager`, stratégies
-  Passport-compatibles, `@Authenticate`, `@CurrentUser`, sessions cookie, schémas de
-  sécurité OpenAPI) et fournit la partie métier : utilisateurs, credentials, sessions
-  durables, refresh tokens, organisations, RBAC, MFA, OAuth2/OIDC serveur et vie privée.
+- `@raiton/auth` does not impose any ORM. The application chooses its ORM and
+  provides — or generates — an adapter that implements the persistence contract.
+- `@raiton/auth` does not implement a second request authentication engine. It
+  relies on Raiton's authentication layer (`AuthManager`, Passport-compatible
+  strategies, `@Authenticate`, `@CurrentUser`, cookie sessions, OpenAPI security
+  schemes) and provides the business side: users, credentials, durable sessions,
+  refresh tokens, organizations, RBAC, MFA, OAuth2/OIDC server and privacy.
 
-### Capacités canoniques
+### Canonical capabilities
 
-| Nom canonique | Code historique | Dépend de | Contenu |
+| Canonical name | Historical code | Depends on | Content |
 |---|---|---|---|
-| `foundation` | `001` | — | Socle, configuration, adaptateur, plugin, CQRS, files, événements |
-| `identity` | `002` | `foundation` | Utilisateurs, credentials, sessions, refresh tokens, appareils |
-| `organizations` | `003` | `foundation`, `identity` | Organisations, multi-tenant, appartenance, invitations, clés API |
-| `access-control` | `004` | `foundation`, `identity`, `organizations` | Rôles hiérarchiques, permissions, gardes, modules |
-| `preferences` | `005` | `foundation`, `identity`, `organizations` | Préférences et réglages à portée |
-| `federation` | `006` | `foundation`, `identity`, `organizations`, `access-control` | OTP, MFA, WebAuthn, OAuth2/OIDC, fédération |
-| `privacy` | `007` | `foundation`, `identity`, `organizations` | Consentements, RGPD, rétention, audit, activité |
+| `foundation` | `001` | — | Foundation, configuration, adapter, plugin, CQRS, queues, events |
+| `identity` | `002` | `foundation` | Users, credentials, sessions, refresh tokens, devices |
+| `organizations` | `003` | `foundation`, `identity` | Organizations, multi-tenancy, membership, invitations, API keys |
+| `access-control` | `004` | `foundation`, `identity`, `organizations` | Hierarchical roles, permissions, guards, modules |
+| `preferences` | `005` | `foundation`, `identity`, `organizations` | Preferences and scoped settings |
+| `federation` | `006` | `foundation`, `identity`, `organizations`, `access-control` | OTP, MFA, WebAuthn, OAuth2/OIDC, federation |
+| `privacy` | `007` | `foundation`, `identity`, `organizations` | Consents, GDPR, retention, audit, activity |
 
-`foundation` est toujours active. Les codes `001` à `007` et les alias historiques
-(`auth`, `org`, `rbac`, `settings`, `mfa`, `gdpr`, …) restent acceptés à la lecture,
-mais la configuration écrite et les sorties CLI utilisent les noms canoniques.
-La spec `008-cli-tooling` décrit l'outillage CLI : elle n'est pas un flag runtime, la
-CLI étant toujours livrée avec le paquet.
+`foundation` is always active. Codes `001` to `007` and historical aliases
+(`auth`, `org`, `rbac`, `settings`, `mfa`, `gdpr`, …) remain accepted on read,
+but written configuration and CLI output use the canonical names.
+The `008-cli-tooling` spec describes the CLI tooling: it is not a runtime flag,
+since the CLI is always shipped with the package.
 
 ```bash
-bun raiton auth capabilities list          # tableau lisible
-bun raiton auth capabilities list --json   # inventaire machine
+bun raiton auth capabilities list          # readable table
+bun raiton auth capabilities list --json   # machine-readable inventory
 bun raiton auth capabilities select --apply
 bun raiton auth add identity organizations
 bun raiton auth remove preferences
 ```
 
-Sans argument, `init`, `add` et `remove` proposent une sélection interactive
-(`inquirer`) lorsqu'ils tournent dans un terminal ; `--yes`, `--json` et la CI
-désactivent automatiquement les questions.
+Without arguments, `init`, `add` and `remove` offer an interactive selection
+(`inquirer`) when running in a terminal; `--yes`, `--json` and CI automatically
+disable prompts.
 
-La CLI peut générer, pour l'ORM et le dialecte choisis, les tables, entités, dépôts et
-migrations nécessaires aux capacités actives, globalement ou de façon granulaire par
-capacité, entité et artefact. Les fichiers produits sont une base éditable, marquée et
-dotée de zones d'extension ; le développeur les enrichit sans que la régénération écrase
-ses modifications. Voir
+For the chosen ORM and dialect, the CLI can generate the tables, entities,
+repositories and migrations required by active capabilities, globally or
+granularly per capability, entity and artifact. Generated files are an editable
+baseline, marked and equipped with extension zones; developers can enrich them
+without regeneration overwriting their changes. See
 [`specs/ANNEXE-generation-persistance.md`](./specs/ANNEXE-generation-persistance.md).
 
 ---
 
-## Répartition avec Raiton
+## Division of responsibilities with Raiton
 
-| Domaine | Autorité | Rôle de `@raiton/auth` |
+| Domain | Authority | Role of `@raiton/auth` |
 |---------|----------|-------------------------|
-| Décision d'authentification d'une requête, challenges `401`, `WWW-Authenticate` | Raiton (`AuthManager`, `@Authenticate`) | Fournit les vérificateurs de credentials et le principal métier. |
-| Stratégies `local`, `jwt`, `api-key`, `oauth2`/`oidc`, `session` | Raiton | Fournit les vérificateurs, la résolution du compte, des rôles et du tenant. |
-| Identité, credentials, mots de passe, PIN, appareils | `@raiton/auth` capacité `identity` | Source de vérité et parcours métier. |
-| Sessions durables, refresh tokens rotatifs et révocation | `@raiton/auth` capacité `identity` | Source de vérité ; la session cookie Raiton reste une couche optionnelle. |
-| Organisations, tenant, appartenance, clés API | `@raiton/auth` capacités `organizations` et `access-control` | Résolution du tenant et des permissions après authenticité. |
-| Rôles, permissions, décisions `403` métier | `@raiton/auth` capacité `access-control` | Évalue les permissions sur le principal Raiton. |
-| OAuth2/OIDC serveur, TOTP, WebAuthn, codes de récupération | `@raiton/auth` capacité `federation` | Fournit les flux et la persistance. |
-| Fédération vers un fournisseur externe | Raiton (stratégie `oauth2`/`oidc`) | Fournit le vérificateur et la liaison de compte. |
-| Consentements, export, suppression, audit | `@raiton/auth` capacité `privacy` | Source de vérité et preuves de conformité. |
-| Sessions navigateur, cookie signé, CSRF | Raiton | `@raiton/auth` peut fournir un store adossé à `AuthSession`. |
-| Cas d'usage impératifs, autorisation et idempotence | Raiton (`raiton/cqrs`) | `@raiton/auth` déclare une commande/requête par action ; REST, GraphQL et CLI délèguent au même handler. |
-| Effets asynchrones (notifications, exports, suppressions, webhooks) | Raiton (`raiton/queues`) | `@raiton/auth` fournit les processeurs et les règles métier ; retry, DLQ et backend mémoire/Redis sont Raiton. |
-| Surface GraphQL | Raiton (`raiton/graphql`) | Optionnelle ; les résolveurs délèguent aux mêmes cas d'usage et gardes que REST. |
-| Montage du module | Raiton (`@Plugin`, `.plugin.ts`, bridge) | Plugin idempotent, découvrable par scan, bridge ou enregistrement explicite. |
-| Choix de persistance | Raiton (`orm` / `RaitonConfig.getOrm()`) | Le CLI et la génération partagent le même ORM, répertoire et token ; le framework ne charge pas l'ORM. |
+| Request authentication decision, `401` challenges, `WWW-Authenticate` | Raiton (`AuthManager`, `@Authenticate`) | Provides credential verifiers and the business principal. |
+| `local`, `jwt`, `api-key`, `oauth2`/`oidc`, `session` strategies | Raiton | Provides verifiers, account, role and tenant resolution. |
+| Identity, credentials, passwords, PINs, devices | `@raiton/auth` `identity` capability | Source of truth and business flows. |
+| Durable sessions, rotating refresh tokens and revocation | `@raiton/auth` `identity` capability | Source of truth; the Raiton cookie session remains an optional layer. |
+| Organizations, tenant, membership, API keys | `@raiton/auth` `organizations` and `access-control` capabilities | Tenant and permission resolution after authentication. |
+| Roles, permissions, business `403` decisions | `@raiton/auth` `access-control` capability | Evaluates permissions on the Raiton principal. |
+| OAuth2/OIDC server, TOTP, WebAuthn, recovery codes | `@raiton/auth` `federation` capability | Provides flows and persistence. |
+| Federation to an external provider | Raiton (`oauth2`/`oidc` strategy) | Provides the verifier and account linking. |
+| Consents, export, deletion, audit | `@raiton/auth` `privacy` capability | Source of truth and compliance evidence. |
+| Browser sessions, signed cookie, CSRF | Raiton | `@raiton/auth` can provide a store backed by `AuthSession`. |
+| Imperative use cases, authorization and idempotency | Raiton (`raiton/cqrs`) | `@raiton/auth` declares one command/query per action; REST, GraphQL and CLI delegate to the same handler. |
+| Asynchronous effects (notifications, exports, deletions, webhooks) | Raiton (`raiton/queues`) | `@raiton/auth` provides processors and business rules; retry, DLQ and the memory/Redis backend are Raiton's. |
+| GraphQL surface | Raiton (`raiton/graphql`) | Optional; resolvers delegate to the same use cases and guards as REST. |
+| Module mounting | Raiton (`@Plugin`, `.plugin.ts`, bridge) | Idempotent plugin, discoverable by scan, bridge or explicit registration. |
+| Persistence choice | Raiton (`orm` / `RaitonConfig.getOrm()`) | The CLI and generation share the same ORM, directory and token; the framework does not load the ORM. |
 
-Le détail des primitives et des règles d'intégration est dans
+Details of the primitives and integration rules are in
 [`specs/ANNEXE-reference-raiton.md`](./specs/ANNEXE-reference-raiton.md).
 
 ---
 
 ## Documentation
 
-| Document | Contenu |
+| Document | Content |
 |----------|---------|
-| [`specs/README.md`](./specs/README.md) | Vision, capacités, modes de tenant, parcours de référence |
-| [`specs/ANNEXE-reference-lior.md`](./specs/ANNEXE-reference-lior.md) | Correspondance détaillée avec le socle Lior, invariants conservés, éléments écartés |
-| [`specs/ANNEXE-reference-raiton.md`](./specs/ANNEXE-reference-raiton.md) | Briques Raiton 6.15 réutilisées : authentification Passport et `raiton/auth`, principal, sessions, plugins décorés, CLI, contrats, CQRS, files, GraphQL, événements, ORM, cache, scheduler, observabilité, MCP |
-| [`specs/001-raiton-auth-foundation/spec.md`](./specs/001-raiton-auth-foundation/spec.md) | Socle, configuration, `orm`, plugin décoré, adaptateur, CQRS, files, intégration `AuthManager`, événements |
-| [`specs/002-identity-sessions/spec.md`](./specs/002-identity-sessions/spec.md) | Utilisateurs, credentials, sessions, appareils, sécurité du compte |
-| [`specs/003-organizations-multitenancy/spec.md`](./specs/003-organizations-multitenancy/spec.md) | Organisations, multi-tenant, appartenance, invitations, clés API |
-| [`specs/004-access-control/spec.md`](./specs/004-access-control/spec.md) | Rôles, permissions, gardes, modules namespacés |
-| [`specs/005-preferences-settings/spec.md`](./specs/005-preferences-settings/spec.md) | Préférences et réglages à portée |
-| [`specs/006-federation-mfa/spec.md`](./specs/006-federation-mfa/spec.md) | OTP, MFA, WebAuthn, OAuth2/OIDC, fédération |
-| [`specs/007-privacy-audit/spec.md`](./specs/007-privacy-audit/spec.md) | Consentements, RGPD, rétention, audit, activité |
-| [`specs/008-cli-tooling/spec.md`](./specs/008-cli-tooling/spec.md) | CLI, générateurs, diagnostic, migration, administration, composition `auth`/`queue`/`cqrs`/`graphql` |
-| [`specs/ANNEXE-generation-persistance.md`](./specs/ANNEXE-generation-persistance.md) | Modèle canonique, catalogue tables/entités/dépôts et génération granulaire par ORM |
-| [`.specify/memory/constitution.md`](./.specify/memory/constitution.md) | Principes non négociables et gouvernance |
+| [`specs/README.md`](./specs/README.md) | Vision, capabilities, tenant modes, reference journeys |
+| [`specs/ANNEXE-reference-lior.md`](./specs/ANNEXE-reference-lior.md) | Detailed mapping to the Lior foundation, preserved invariants, discarded elements |
+| [`specs/ANNEXE-reference-raiton.md`](./specs/ANNEXE-reference-raiton.md) | Raiton 6.15 building blocks reused: Passport authentication and `raiton/auth`, principal, sessions, decorated plugins, CLI, contracts, CQRS, queues, GraphQL, events, ORM, cache, scheduler, observability, MCP |
+| [`specs/001-raiton-auth-foundation/spec.md`](./specs/001-raiton-auth-foundation/spec.md) | Foundation, configuration, `orm`, decorated plugin, adapter, CQRS, queues, `AuthManager` integration, events |
+| [`specs/002-identity-sessions/spec.md`](./specs/002-identity-sessions/spec.md) | Users, credentials, sessions, devices, account security |
+| [`specs/003-organizations-multitenancy/spec.md`](./specs/003-organizations-multitenancy/spec.md) | Organizations, multi-tenancy, membership, invitations, API keys |
+| [`specs/004-access-control/spec.md`](./specs/004-access-control/spec.md) | Roles, permissions, guards, namespaced modules |
+| [`specs/005-preferences-settings/spec.md`](./specs/005-preferences-settings/spec.md) | Preferences and scoped settings |
+| [`specs/006-federation-mfa/spec.md`](./specs/006-federation-mfa/spec.md) | OTP, MFA, WebAuthn, OAuth2/OIDC, federation |
+| [`specs/007-privacy-audit/spec.md`](./specs/007-privacy-audit/spec.md) | Consents, GDPR, retention, audit, activity |
+| [`specs/008-cli-tooling/spec.md`](./specs/008-cli-tooling/spec.md) | CLI, generators, diagnostics, migration, administration, `auth`/`queue`/`cqrs`/`graphql` composition |
+| [`specs/ANNEXE-generation-persistance.md`](./specs/ANNEXE-generation-persistance.md) | Canonical model, table/entity/repository catalogue and granular generation per ORM |
+| [`docs/errors.md`](./docs/errors.md) | Stable error codes, HTTP statuses and meanings ([French version](./docs/errors.fr.md)) |
+| [`.specify/memory/constitution.md`](./.specify/memory/constitution.md) | Non-negotiable principles and governance |
 
-Chaque fonctionnalité possède également une checklist de qualité dans
-`specs/NNN-<nom>/checklists/requirements.md`.
+Each feature also has a quality checklist in
+`specs/NNN-<name>/checklists/requirements.md`.
+
+The specification documents in `specs/` are currently maintained in French; the
+README and the error catalogue are available in both English and French.
 
 ---
 
-## Implémentation livrée
+## Delivered implementation
 
-| Domaine | Emplacement |
+| Domain | Location |
 |---------|-------------|
-| Contrats, types, erreurs, configuration | `source/types.ts`, `source/errors.ts`, `source/config.ts` |
-| Noyau et adaptateur mémoire | `source/kernel.ts`, `source/adapters/memory.ts` |
-| Identité, sessions, PIN, administration | `source/services/identity.ts` |
-| Organisations, invitations, clés API | `source/services/organization.ts` |
-| RBAC, rôles par défaut, modules namespacés | `source/services/access-control.ts` |
-| Préférences, réglages typés et secrets | `source/services/preferences.ts` |
+| Contracts, types, errors, configuration | `source/types.ts`, `source/errors.ts`, `source/config.ts` |
+| Kernel and in-memory adapter | `source/kernel.ts`, `source/adapters/memory.ts` |
+| Identity, sessions, PIN, administration | `source/services/identity.ts` |
+| Organizations, invitations, API keys | `source/services/organization.ts` |
+| RBAC, default roles, namespaced modules | `source/services/access-control.ts` |
+| Preferences, typed settings and secrets | `source/services/preferences.ts` |
 | OTP, TOTP, WebAuthn, OAuth2/OIDC | `source/services/federation.ts` |
-| Consentements, RGPD, audit, activité | `source/services/privacy.ts` |
-| Événements métier Raiton | `source/events.ts` |
-| CQRS (contrats et handlers uniques) | `source/cqrs/` |
-| Décorateurs `@Tenant`, `@Can`, `@CanAny`, `@CanAll` | `source/decorators.ts` |
-| Vérificateurs `local`, `jwt`, `api-key` | `source/verifiers.ts` |
-| Plugin idempotent, health-check, bridge | `source/plugin.ts`, `source/artifacts.ts` |
+| Consents, GDPR, audit, activity | `source/services/privacy.ts` |
+| Raiton business events | `source/events.ts` |
+| CQRS (contracts and single handlers) | `source/cqrs/` |
+| `@Tenant`, `@Can`, `@CanAny`, `@CanAll` decorators | `source/decorators.ts` |
+| `local`, `jwt`, `api-key` verifiers | `source/verifiers.ts` |
+| Idempotent plugin, health check, bridge | `source/plugin.ts`, `source/artifacts.ts` |
 | REST | `source/controllers/` |
-| GraphQL optionnel délégué | `source/graphql/resolvers.ts` |
-| Jobs et tâches planifiées | `source/jobs.ts` |
-| Modèle canonique et génération ORM | `source/persistence/` |
-| CLI `RaitonCommand` / façade `auth` | `source/commands/`, `source/cli/` |
-| Binaire autonome `raiton-auth` | `source/bin/` |
+| Optional delegated GraphQL | `source/graphql/resolvers.ts` |
+| Jobs and scheduled tasks | `source/jobs.ts` |
+| Canonical model and ORM generation | `source/persistence/` |
+| `RaitonCommand` CLI / `auth` facade | `source/commands/`, `source/cli/` |
+| Standalone `raiton-auth` binary | `source/bin/` |
 
-### Surface CLI
+### CLI surface
 
 ```bash
 bun raiton auth init|add|remove|configure|generate|doctor|migrate|seed
@@ -225,9 +231,9 @@ bun raiton auth user|org|invitation|role|session|key|openapi|upgrade
 raiton-auth doctor --json
 ```
 
-Les commandes partagent le même code que la façade Raiton, produisent un seul
-document JSON sur `stdout` et utilisent les codes de sortie Raiton `0` à `4`
-(extensions `5` opération refusée, `10` erreur interne).
+Commands share the same code as the Raiton facade, produce a single JSON
+document on `stdout` and use Raiton exit codes `0` to `4`
+(extensions `5` operation refused, `10` internal error).
 
 ### Tests
 
@@ -238,45 +244,45 @@ bun run typecheck
 
 ---
 
-## Modes de déploiement
+## Deployment modes
 
 | Mode | Description |
 |------|-------------|
-| **Mono-tenant** (défaut) | Un seul espace ; aucune organisation requise. |
-| **Multi-tenant obligatoire** | Chaque utilisateur appartient à au moins une organisation ; chaque route scopée résout un tenant vérifié. |
-| **Hybride** | Espace personnel implicite + organisations optionnelles. |
+| **Single-tenant** (default) | A single space; no organization required. |
+| **Mandatory multi-tenant** | Each user belongs to at least one organization; each scoped route resolves a verified tenant. |
+| **Hybrid** | Implicit personal space + optional organizations. |
 
-Quel que soit le mode, le tenant effectif est résolu côté serveur et les données sont
-étanches.
+In every mode, the effective tenant is resolved server-side and data is isolated.
 
 ---
 
-## Commandes et intégration Raiton
+## Commands and Raiton integration
 
-Les commandes de `@raiton/auth` ne forment pas une CLI parallèle. Elles réutilisent le
-modèle public de Raiton :
+`@raiton/auth` commands do not form a parallel CLI. They reuse Raiton's public
+model:
 
-- chaque commande de premier niveau est une classe étendant `RaitonCommand` ;
-- elle est exportée par défaut depuis un fichier `<nom>.command.ts` ;
-- elle est découverte par le binaire `raiton` (commandes du projet dans
-  `.raiton/cli/commands`, puis packages listés dans `main.console.ts`) ou par le
-  harvester `RaitonCommands` du binaire autonome `raiton-auth` ;
-- le package expose son entrée CLI via `main.console.ts` / `package.json#raiton.cli` /
-  `exports["./cli"]`, avec `defineCli` ;
-- un registre de secours (`commands.registry.ts`) couvre le binaire autonome empaqueté ;
-- le binaire `raiton-auth` fournit le bootstrapper (configuration Raiton, harvester,
-  parsing des arguments) pour les environnements sans projet Raiton ;
-- le binaire `raiton` et le dossier `node_modules` du framework ne sont jamais modifiés ;
-- la commande native `auth` (`strategies`, `routes`, `check`) est étendue par le package :
-  ses sous-commandes (`init`, `doctor`, `user`, …) s'ajoutent sans réenregistrer la racine ;
-- `auth doctor` compose `raiton auth check`, `raiton cqrs check`, `raiton queue` et
-  `raiton graphql check` lorsqu'ils sont disponibles.
+- each top-level command is a class extending `RaitonCommand`;
+- it is exported by default from a `<name>.command.ts` file;
+- it is discovered by the `raiton` binary (project commands in
+  `.raiton/cli/commands`, then packages listed in `main.console.ts`) or by the
+  `RaitonCommands` harvester of the standalone `raiton-auth` binary;
+- the package exposes its CLI entry via `main.console.ts` / `package.json#raiton.cli` /
+  `exports["./cli"]`, using `defineCli`;
+- a fallback registry (`commands.registry.ts`) covers the packaged standalone binary;
+- the `raiton-auth` binary provides the bootstrapper (Raiton configuration, harvester,
+  argument parsing) for environments without a Raiton project;
+- the `raiton` binary and the framework's `node_modules` directory are never modified;
+- the native `auth` command (`strategies`, `routes`, `check`) is extended by the package:
+  its subcommands (`init`, `doctor`, `user`, …) are added without re-registering the root;
+- `auth doctor` composes `raiton auth check`, `raiton cqrs check`, `raiton queue` and
+  `raiton graphql check` when available.
 
-`bun raiton auth ...` est donc supporté nativement par le framework à partir de
-`6.15.0-beta.34`, sans bootstrapper dédié. Le projet active le module avec :
+`bun raiton auth ...` is therefore natively supported by the framework starting
+from `6.15.0-beta.34`, without a dedicated bootstrapper. The project enables the
+module with:
 
 ```ts
-// main.console.ts du projet
+// project main.console.ts
 import {defineCli} from "raiton/core"
 
 export default defineCli({
@@ -284,68 +290,68 @@ export default defineCli({
 })
 ```
 
-Les commandes d'application générées par `bun raiton auth generate command` sont écrites
-dans `.raiton/cli/commands/` et suivent le même contrat. Voir
+Application commands generated by `bun raiton auth generate command` are written
+to `.raiton/cli/commands/` and follow the same contract. See
 [`specs/ANNEXE-reference-raiton.md`](./specs/ANNEXE-reference-raiton.md)
-et [`specs/008-cli-tooling/spec.md`](./specs/008-cli-tooling/spec.md#intégration-au-système-de-commandes-raiton)
-pour le contrat détaillé.
+and [`specs/008-cli-tooling/spec.md`](./specs/008-cli-tooling/spec.md#intégration-au-système-de-commandes-raiton)
+for the detailed contract.
 
 ---
 
-## État par capacité
+## Capability status
 
-| Capacité | Code | État |
+| Capability | Code | Status |
 |----------|------|------|
-| `foundation` — socle, configuration, adaptateur, plugin, événements, CQRS, files | 001 | livrée |
-| `identity` — identité, credentials, sessions, appareils, sécurité du compte | 002 | livrée |
-| `organizations` — organisations, multi-tenant, invitations, clés API | 003 | livrée |
-| `access-control` — RBAC, rôles hiérarchiques, permissions, modules | 004 | livrée |
-| `preferences` — préférences, réglages typés, secrets, export/import | 005 | livrée |
-| `federation` — OTP, TOTP, WebAuthn, OAuth2/OIDC, fédération | 006 | livrée |
-| `privacy` — consentements, RGPD, export, suppression, audit, activité | 007 | livrée |
-| `008-cli-tooling` — CLI, générateurs, diagnostic, migration, administration | 008 | livrée (outillage, pas un flag runtime) |
+| `foundation` — foundation, configuration, adapter, plugin, events, CQRS, queues | 001 | delivered |
+| `identity` — identity, credentials, sessions, devices, account security | 002 | delivered |
+| `organizations` — organizations, multi-tenancy, invitations, API keys | 003 | delivered |
+| `access-control` — RBAC, hierarchical roles, permissions, modules | 004 | delivered |
+| `preferences` — preferences, typed settings, secrets, export/import | 005 | delivered |
+| `federation` — OTP, TOTP, WebAuthn, OAuth2/OIDC, federation | 006 | delivered |
+| `privacy` — consents, GDPR, export, deletion, audit, activity | 007 | delivered |
+| `008-cli-tooling` — CLI, generators, diagnostics, migration, administration | 008 | delivered (tooling, not a runtime flag) |
 
-Les surfaces optionnelles (CQRS, files, GraphQL) délèguent aux mêmes services et
-gardes ; elles ne créent ni second bus, ni second moteur d'authentification.
+Optional surfaces (CQRS, queues, GraphQL) delegate to the same services and
+guards; they create neither a second bus nor a second authentication engine.
 
-## Workflow SpecKit
+## SpecKit workflow
 
-Le projet est initialisé avec SpecKit (`.specify/`) et les compétences `speckit-*` sont
-disponibles dans `.agents/skills/`.
+The project is initialized with SpecKit (`.specify/`) and the `speckit-*` skills
+are available in `.agents/skills/`.
 
 ```bash
-# Prochaine étape : planifier le socle
+# Next step: plan the foundation
 $speckit-plan specs/001-raiton-auth-foundation
 
-# Puis, capacité par capacité
+# Then, capability by capability
 $speckit-tasks specs/001-raiton-auth-foundation
 $speckit-implement specs/001-raiton-auth-foundation
 $speckit-analyze specs/001-raiton-auth-foundation
 ```
 
-L'ordre de livraison recommandé est indiqué dans
+The recommended delivery order is given in
 [`specs/README.md`](./specs/README.md#3-capacités-et-spécifications).
 
 ---
 
-## Principes directeurs
+## Guiding principles
 
-1. **Aucun ORM imposé** — contrat d'adaptateur, adaptateur de test en mémoire.
-2. **Sécurité fail-closed** — aucun secret par défaut, aucun refus silencieux.
-3. **Multi-tenant optionnel mais étanche** — le mode mono-tenant reste le défaut.
-4. **Modularité par capacités** — chaque fonctionnalité s'active indépendamment.
-5. **Spécification et tests d'abord** — aucune implémentation sans spec validée.
-6. **CLI-first** — installation et administration scriptables.
-7. **Vie privée et audit par conception** — consentements, rétention, traçabilité.
-8. **Compatibilité maîtrisée** — semver, migrations et guides de rupture.
-9. **Intégration native à Raiton** — la couche d'authentification de requête, les
-   stratégies, le principal, les sessions cookie et les schémas OpenAPI sont ceux du
-   framework ; `@raiton/auth` apporte les règles métier d'identité et d'accès.
+1. **No imposed ORM** — adapter contract, in-memory test adapter.
+2. **Fail-closed security** — no default secrets, no silent denial.
+3. **Optional but isolated multi-tenancy** — single-tenant mode remains the default.
+4. **Capability-based modularity** — each feature is enabled independently.
+5. **Specification and tests first** — no implementation without a validated spec.
+6. **CLI-first** — scriptable installation and administration.
+7. **Privacy and audit by design** — consents, retention, traceability.
+8. **Controlled compatibility** — semver, migrations and breaking-change guides.
+9. **Native Raiton integration** — the request authentication layer, strategies,
+   principal, cookie sessions and OpenAPI schemes are the framework's;
+   `@raiton/auth` brings the identity and access business rules.
 
-Voir la [constitution](./.specify/memory/constitution.md) pour la version normative.
+See the [constitution](./.specify/memory/constitution.md) for the normative version.
 
 ---
 
-## Licence
+## License
 
-À définir lors de l'implémentation (MIT recommandée, cohérente avec Raiton).
+To be defined at implementation time (MIT recommended, consistent with Raiton).

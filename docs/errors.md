@@ -1,74 +1,75 @@
-# Catalogue d'erreurs `@raiton/auth`
+# `@raiton/auth` error catalogue
 
-Les codes sont stables. Ils ne varient jamais selon l'existence d'un compte et
-sont exposés dans l'enveloppe d'erreur Raiton (`code`, `status`, `message`,
-`docsUrl`). Aucun secret, mot de passe, jeton ou pile d'appels n'est renvoyé en
-production.
+**English** | [Français](./errors.fr.md)
 
-| Code | HTTP | Signification |
-|------|------|---------------|
-| `AUTH_CONFIG_INVALID` | 500 | Configuration incohérente ou invalide. |
-| `AUTH_CAPABILITY_UNKNOWN` | 500 | Capacité inconnue. |
-| `AUTH_CAPABILITY_DEPENDENCY` | 500 | Dépendance de capacité manquante. |
-| `AUTH_SECRET_MISSING` | 500 | Secret d'environnement absent. |
-| `AUTH_ADAPTER_INCOMPLETE` | 500 | Adaptateur incomplet pour une capacité active. |
+Codes are stable. They never vary based on whether an account exists and are
+exposed in the Raiton error envelope (`code`, `status`, `message`, `docsUrl`).
+No secret, password, token or stack trace is returned in production.
 
-Les erreurs de capacité renvoient aussi la liste `available` des noms canoniques
+| Code | HTTP | Meaning |
+|------|------|---------|
+| `AUTH_CONFIG_INVALID` | 500 | Inconsistent or invalid configuration. |
+| `AUTH_CAPABILITY_UNKNOWN` | 500 | Unknown capability. |
+| `AUTH_CAPABILITY_DEPENDENCY` | 500 | Missing capability dependency. |
+| `AUTH_SECRET_MISSING` | 500 | Missing environment secret. |
+| `AUTH_ADAPTER_INCOMPLETE` | 500 | Incomplete adapter for an active capability. |
+| `AUTH_INVALID_CREDENTIALS` | 401 | Invalid credentials (generic response). |
+| `AUTH_ACCOUNT_DISABLED` | 401 | Inactive account. |
+| `AUTH_ACCOUNT_DELETED` | 401 | Deleted account. |
+| `AUTH_ACCOUNT_LOCKED` | 423 | Temporary lockout after failures. |
+| `AUTH_TOO_MANY_ATTEMPTS` | 429 | Rate limiting. |
+| `AUTH_IDENTIFIER_CONFLICT` | 409 | Email, username or code already in use. |
+| `AUTH_PASSWORD_WEAK` | 422 | Password policy not satisfied. |
+| `AUTH_OLD_PASSWORD_INVALID` | 403 | Incorrect old password. |
+| `AUTH_PIN_INVALID` | 401 | Invalid PIN. |
+| `AUTH_PIN_LOCKED` | 423 | PIN locked. |
+| `AUTH_SESSION_MISSING` | 401 | Session missing. |
+| `AUTH_SESSION_EXPIRED` | 401 | Session or token expired. |
+| `AUTH_SESSION_UNKNOWN` | 401 | Unrecognized session or mismatched device. |
+| `AUTH_SESSION_REVOKED` | 401 | Revoked session. |
+| `AUTH_REFRESH_INVALID` | 401 | Invalid refresh token. |
+| `AUTH_REFRESH_REUSED` | 401 | Reuse detected, family revoked. |
+| `AUTH_TENANT_REQUIRED` | 403 | Organization required. |
+| `AUTH_TENANT_FORBIDDEN` | 403 | Nonexistent or foreign organization. |
+| `AUTH_PERMISSION_DENIED` | 403 | RBAC permission denied. |
+| `AUTH_ROLE_INVALID` | 422 | Invalid level, matrix or role. |
+| `AUTH_ROLE_LAST_ADMIN` | 409 | Last administrator protected. |
+| `AUTH_MEMBERSHIP_REQUIRED` | 403 | Active membership required. |
+| `AUTH_INVITATION_INVALID` | 410 | Invitation expired, revoked or consumed. |
+| `AUTH_INVITATION_TARGET` | 403 | Invitation intended for another identity. |
+| `AUTH_API_KEY_INVALID` | 401 | Unknown or invalid API key. |
+| `AUTH_API_KEY_EXPIRED` | 401 | Expired or revoked API key. |
+| `AUTH_PREFERENCE_INVALID` | 422 | Invalid preference or typed value. |
+| `AUTH_PREFERENCE_SCOPE` | 403 | Unauthorized setting scope. |
+| `AUTH_SETTING_UNKNOWN` | 422 | Undeclared setting. |
+| `AUTH_OTP_PROVIDER_MISSING` | 503 | No OTP provider configured. |
+| `AUTH_OTP_INVALID` | 401 | Incorrect OTP code. |
+| `AUTH_OTP_EXPIRED` | 410 | Expired OTP code. |
+| `AUTH_OTP_LOCKED` | 423 | Too many OTP attempts. |
+| `AUTH_MFA_REQUIRED` | 401 | Second factor required. |
+| `AUTH_MFA_INVALID` | 401 | Invalid second factor. |
+| `AUTH_MFA_LAST_FACTOR` | 409 | Last MFA method protected. |
+| `AUTH_WEBAUTHN_CHALLENGE` | 401 | Invalid or replayed WebAuthn challenge. |
+| `AUTH_WEBAUTHN_ORIGIN` | 403 | WebAuthn origin refused. |
+| `AUTH_WEBAUTHN_COUNTER` | 401 | WebAuthn counter regression. |
+| `AUTH_OAUTH_CLIENT_INVALID` | 401 | Unknown or inactive OAuth client. |
+| `AUTH_OAUTH_REDIRECT_INVALID` | 400 | Unregistered redirect URI. |
+| `AUTH_OAUTH_CODE_INVALID` | 400 | Invalid or replayed authorization code. |
+| `AUTH_OAUTH_PKCE_INVALID` | 400 | Invalid PKCE verifier. |
+| `AUTH_OAUTH_GRANT_INVALID` | 400 | Unsupported OAuth grant. |
+| `AUTH_CONSENT_REQUIRED` | 403 | Consent required. |
+| `AUTH_CONSENT_MANDATORY` | 409 | Mandatory consent cannot be revoked. |
+| `AUTH_DOCUMENT_UNPUBLISHED` | 422 | Legal document not current or not effective. |
+| `AUTH_PRIVACY_REQUEST_INVALID` | 422 | Invalid or non-cancellable GDPR request. |
+| `AUTH_EXPORT_TOKEN_INVALID` | 401 | Invalid or expired signed export link. |
+| `AUTH_AUDIT_IMMUTABLE` | 405 | Audit log is immutable. |
+| `AUTH_QUEUE_UNAVAILABLE` | 503 | Job queue unavailable. |
+| `AUTH_RATE_LIMITED` | 429 | Rate limited. |
+| `AUTH_IDEMPOTENCY_CONFLICT` | 409 | Operation already processed. |
+| `AUTH_ORM_MISMATCH` | 500 | ORM configuration diverging from the manifest. |
+| `AUTH_GENERATION_CONFLICT` | 409 | Generated file unmarked or modified. |
+
+Capability errors also return the `available` list of canonical names
 (`foundation`, `identity`, `organizations`, `access-control`, `preferences`,
-`federation`, `privacy`). Les codes historiques `001` à `007` restent acceptés en
-entrée.
-| `AUTH_INVALID_CREDENTIALS` | 401 | Identifiants invalides (réponse générique). |
-| `AUTH_ACCOUNT_DISABLED` | 401 | Compte inactif. |
-| `AUTH_ACCOUNT_DELETED` | 401 | Compte supprimé. |
-| `AUTH_ACCOUNT_LOCKED` | 423 | Verrouillage temporaire après échecs. |
-| `AUTH_TOO_MANY_ATTEMPTS` | 429 | Limitation de débit. |
-| `AUTH_IDENTIFIER_CONFLICT` | 409 | Email, nom d'utilisateur ou code déjà utilisé. |
-| `AUTH_PASSWORD_WEAK` | 422 | Politique de mot de passe non respectée. |
-| `AUTH_OLD_PASSWORD_INVALID` | 403 | Ancien mot de passe incorrect. |
-| `AUTH_PIN_INVALID` | 401 | Code PIN invalide. |
-| `AUTH_PIN_LOCKED` | 423 | Code PIN verrouillé. |
-| `AUTH_SESSION_MISSING` | 401 | Session absente. |
-| `AUTH_SESSION_EXPIRED` | 401 | Session ou jeton expiré. |
-| `AUTH_SESSION_UNKNOWN` | 401 | Session non reconnue ou appareil divergent. |
-| `AUTH_SESSION_REVOKED` | 401 | Session révoquée. |
-| `AUTH_REFRESH_INVALID` | 401 | Refresh token invalide. |
-| `AUTH_REFRESH_REUSED` | 401 | Réutilisation détectée, famille révoquée. |
-| `AUTH_TENANT_REQUIRED` | 403 | Organisation obligatoire. |
-| `AUTH_TENANT_FORBIDDEN` | 403 | Organisation inexistante ou étrangère. |
-| `AUTH_PERMISSION_DENIED` | 403 | Permission RBAC refusée. |
-| `AUTH_ROLE_INVALID` | 422 | Niveau, matrice ou rôle invalide. |
-| `AUTH_ROLE_LAST_ADMIN` | 409 | Dernier administrateur protégé. |
-| `AUTH_MEMBERSHIP_REQUIRED` | 403 | Appartenance active requise. |
-| `AUTH_INVITATION_INVALID` | 410 | Invitation expirée, révoquée ou consommée. |
-| `AUTH_INVITATION_TARGET` | 403 | Invitation destinée à une autre identité. |
-| `AUTH_API_KEY_INVALID` | 401 | Clé API inconnue ou invalide. |
-| `AUTH_API_KEY_EXPIRED` | 401 | Clé API expirée ou révoquée. |
-| `AUTH_PREFERENCE_INVALID` | 422 | Préférence ou valeur typée invalide. |
-| `AUTH_PREFERENCE_SCOPE` | 403 | Portée de réglage non autorisée. |
-| `AUTH_SETTING_UNKNOWN` | 422 | Réglage non déclaré. |
-| `AUTH_OTP_PROVIDER_MISSING` | 503 | Aucun fournisseur OTP configuré. |
-| `AUTH_OTP_INVALID` | 401 | Code OTP incorrect. |
-| `AUTH_OTP_EXPIRED` | 410 | Code OTP expiré. |
-| `AUTH_OTP_LOCKED` | 423 | Trop de tentatives OTP. |
-| `AUTH_MFA_REQUIRED` | 401 | Second facteur requis. |
-| `AUTH_MFA_INVALID` | 401 | Second facteur invalide. |
-| `AUTH_MFA_LAST_FACTOR` | 409 | Dernière méthode MFA protégée. |
-| `AUTH_WEBAUTHN_CHALLENGE` | 401 | Défi WebAuthn invalide ou rejoué. |
-| `AUTH_WEBAUTHN_ORIGIN` | 403 | Origine WebAuthn refusée. |
-| `AUTH_WEBAUTHN_COUNTER` | 401 | Compteur WebAuthn en régression. |
-| `AUTH_OAUTH_CLIENT_INVALID` | 401 | Client OAuth inconnu ou inactif. |
-| `AUTH_OAUTH_REDIRECT_INVALID` | 400 | URI de rappel non enregistrée. |
-| `AUTH_OAUTH_CODE_INVALID` | 400 | Code d'autorisation invalide ou rejoué. |
-| `AUTH_OAUTH_PKCE_INVALID` | 400 | Vérificateur PKCE invalide. |
-| `AUTH_OAUTH_GRANT_INVALID` | 400 | Grant OAuth non supporté. |
-| `AUTH_CONSENT_REQUIRED` | 403 | Consentement requis. |
-| `AUTH_CONSENT_MANDATORY` | 409 | Consentement obligatoire non révocable. |
-| `AUTH_DOCUMENT_UNPUBLISHED` | 422 | Document légal non courant ou non effectif. |
-| `AUTH_PRIVACY_REQUEST_INVALID` | 422 | Demande RGPD invalide ou non annulable. |
-| `AUTH_EXPORT_TOKEN_INVALID` | 401 | Lien d'export signé invalide ou expiré. |
-| `AUTH_AUDIT_IMMUTABLE` | 405 | Journal d'audit non modifiable. |
-| `AUTH_QUEUE_UNAVAILABLE` | 503 | File de jobs indisponible. |
-| `AUTH_RATE_LIMITED` | 429 | Limitation de débit. |
-| `AUTH_IDEMPOTENCY_CONFLICT` | 409 | Opération déjà traitée. |
-| `AUTH_ORM_MISMATCH` | 500 | Configuration ORM divergente du manifeste. |
-| `AUTH_GENERATION_CONFLICT` | 409 | Fichier généré non marqué ou modifié. |
+`federation`, `privacy`). Historical codes `001` to `007` remain accepted as
+input.
