@@ -1,7 +1,7 @@
 {
   "name": "@raiton/auth",
   "version": "0.1.0",
-  "description": "Identité, organisations et contrôle d'accès pour le framework Raiton.",
+  "description": "Identity, organizations and access control for the Raiton framework.",
   "type": "module",
   "main": "./source/index.ts",
   "types": "./source/index.ts",
@@ -27,6 +27,7 @@
     "source",
     "main.console.ts",
     "README.md",
+    "README.fr.md",
     "docs"
   ],
   "scripts": {
@@ -40,14 +41,14 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "typescript": "^5.9.3",
-    "raiton": "6.19.0-beta.39"
+    "raiton": "^6.19.1-beta.40",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "bun": ">=1.4.0"
   },
   "license": "MIT",
   "peerDependencies": {
-    "raiton": "^6.19.0-beta.39"
+    "raiton": "^6.19.1-beta.40"
   }
 }
