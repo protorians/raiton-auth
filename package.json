@@ -2,11 +2,19 @@
   "name": "@raiton/auth",
   "version": "0.1.0",
   "description": "Identity, organizations and access control for the Raiton framework.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/protorians/raiton-auth.git"
+  },
+  "homepage": "https://github.com/protorians/raiton-auth#readme",
+  "bugs": {
+    "url": "https://github.com/protorians/raiton-auth/issues"
+  },
   "type": "module",
   "main": "./source/index.ts",
   "types": "./source/index.ts",
   "bin": {
-    "raiton-auth": "./source/bin/index.ts"
+    "raiton-auth": "source/bin/index.ts"
   },
   "exports": {
     ".": "./source/index.ts",
