@@ -82,6 +82,16 @@ l'adaptateur de votre ORM avec `generate persistence --all` puis
 `generate adapter`, et montez `AuthPlugin` (ou laissez le bridge de package le
 découvrir via `package.json#raiton.artifacts`).
 
+## Artifact Bridge
+
+Le Bolt se consomme via l'**Artifact Bridge** Raiton, chemin d'intégration par défaut. Son `package.json` déclare :
+
+```json
+"raiton": { "artifacts": "./source/artifacts.ts" }
+```
+
+Le bridge découvre et monte `AuthPlugin`, les contrôleurs d'authentification, d'organisation, de contrôle d'accès, de préférences, de fédération, de confidentialité et d'administration des utilisateurs, le scheduler de maintenance et les processeurs de queue, les handlers CQRS, les événements, les resolvers GraphQL et les contrats HTTP. Le code applicatif n'appelle pas `app.register(new AuthPlugin())` et ne monte aucun contrôleur à la main. Le plugin programmatique reste disponible via `@raiton/auth/plugin` pour les intégrations hors bridge.
+
 ## Objectif
 
 `@raiton/auth` fournit, sous forme de capacités activables, la gestion complète des

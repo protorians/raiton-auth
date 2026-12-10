@@ -82,6 +82,16 @@ generate your ORM adapter with `generate persistence --all` then
 `generate adapter`, and mount `AuthPlugin` (or let the package bridge discover
 it via `package.json#raiton.artifacts`).
 
+## Artifact Bridge
+
+The Bolt is consumed through the Raiton **Artifact Bridge**, the default integration path. Its `package.json` declares:
+
+```json
+"raiton": { "artifacts": "./source/artifacts.ts" }
+```
+
+The bridge discovers and mounts `AuthPlugin`, the authentication, organization, access-control, preferences, federation, privacy and admin-user controllers, the maintenance scheduler and queue processors, the CQRS handlers, events, GraphQL resolvers and HTTP contracts. Application code does not call `app.register(new AuthPlugin())` or mount a controller manually. The programmatic plugin stays available through `@raiton/auth/plugin` for integrations outside the bridge.
+
 ## Purpose
 
 `@raiton/auth` provides, as enableable capabilities, complete user and
