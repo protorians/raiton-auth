@@ -1,5 +1,5 @@
 import {Authenticate, CurrentUser, Public} from "raiton/auth"
-import {Body, Controllable, Delete, Get, HealthCheck, Param, Patch, Post, Put, Req} from "raiton/framework"
+import {Body, Controllable, Delete, Get, HealthCheck, Hookable, Param, Patch, Post, Put, Req} from "raiton/framework"
 import {Input, Output} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import {AuthRuntime} from "../kernel.ts"
@@ -21,6 +21,7 @@ function auth() {
   return AuthRuntime.require()
 }
 
+@Hookable()
 @Controllable("/auth")
 export class AuthController {
   @Get("/health")

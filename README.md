@@ -4,7 +4,6 @@
 
 **English** | [Français](./README.fr.md)
 
-> Status: **implemented** for Raiton `6.22.0-beta.48` (public API).
 > The contractual reference remains [`specs/README.md`](./specs/README.md);
 > the implementation covers capabilities 001 to 008, the adapter contract,
 > the in-memory adapter, guards, CQRS, jobs, optional GraphQL, persistence
@@ -15,7 +14,7 @@
 - **Standalone repository / binary**: `raiton-auth`
 - **npm package**: [`@raiton/auth`](https://www.npmjs.com/package/@raiton/auth)
 - **Framework-integrated command**: `bun raiton auth ...`
-- **Target framework**: Raiton `6.22.0-beta.48` (latest published version) and later
+- **Target framework**: Raiton `6.23.2-beta.51` (latest published version) and later
   compatible versions, including the `raiton/auth`, `raiton/cqrs`, `raiton/queues`
   and `raiton/graphql` surfaces, decorated plugins and the `orm` configuration
 

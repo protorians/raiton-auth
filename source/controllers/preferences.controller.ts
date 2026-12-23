@@ -1,5 +1,5 @@
 import {Authenticate, CurrentUser} from "raiton/auth"
-import {Body, Controllable, Delete, Get, Param, Post, Put, Req} from "raiton/framework"
+import {Body, Controllable, Delete, Get, Hookable, Param, Post, Put, Req} from "raiton/framework"
 import {Input} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import type {BusinessAuthContext} from "../types.ts"
@@ -18,6 +18,7 @@ async function sessionDevice(principal: AuthPrincipal | null): Promise<string | 
   return session?.deviceId ?? null
 }
 
+@Hookable()
 @Controllable("/user-preferences")
 @Authenticate("jwt")
 export class UserPreferencesController {
@@ -101,6 +102,7 @@ export class UserPreferencesController {
   }
 }
 
+@Hookable()
 @Controllable("/organization-preferences")
 @Authenticate("jwt")
 export class OrganizationPreferencesController {
@@ -135,6 +137,7 @@ export class OrganizationPreferencesController {
   }
 }
 
+@Hookable()
 @Controllable("/settings")
 @Authenticate("jwt")
 export class SettingsController {
@@ -176,6 +179,7 @@ export class SettingsController {
   }
 }
 
+@Hookable()
 @Controllable("/settings")
 @Authenticate("jwt")
 export class SettingsTransferController {

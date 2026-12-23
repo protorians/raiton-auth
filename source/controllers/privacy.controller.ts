@@ -1,5 +1,5 @@
 import {Authenticate, CurrentUser, Public} from "raiton/auth"
-import {Body, Controllable, Delete, Get, Param, Patch, Post, Req} from "raiton/framework"
+import {Body, Controllable, Delete, Get, Hookable, Param, Patch, Post, Req} from "raiton/framework"
 import {Input} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import type {BusinessAuthContext} from "../types.ts"
@@ -12,6 +12,7 @@ function auth() {
   return AuthRuntime.require()
 }
 
+@Hookable()
 @Controllable("/privacy")
 export class PrivacyController {
   @Get("/documents")
@@ -111,6 +112,7 @@ export class PrivacyController {
   }
 }
 
+@Hookable()
 @Controllable("/privacy/admin")
 @Authenticate("jwt")
 export class PrivacyAdminController {
@@ -215,6 +217,7 @@ export class PrivacyAdminController {
   }
 }
 
+@Hookable()
 @Controllable("/audit")
 @Authenticate("jwt")
 export class AuditController {
@@ -234,6 +237,7 @@ export class AuditController {
   }
 }
 
+@Hookable()
 @Controllable("/user-activity")
 @Authenticate("jwt")
 export class ActivityController {

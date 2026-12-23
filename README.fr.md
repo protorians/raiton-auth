@@ -4,7 +4,6 @@
 
 [English](./README.md) | **Français**
 
-> Statut : **implémenté** pour Raiton `6.22.0-beta.48` (API publique).
 > La référence contractuelle reste [`specs/README.md`](./specs/README.md) ;
 > l'implémentation couvre les capacités 001 à 008, le contrat d'adaptateur,
 > l'adaptateur mémoire, les gardes, le CQRS, les jobs, GraphQL optionnel, la
@@ -15,7 +14,7 @@
 - **Dépôt / binaire autonome** : `raiton-auth`
 - **Paquet npm** : [`@raiton/auth`](https://www.npmjs.com/package/@raiton/auth)
 - **Commande intégrée au framework** : `bun raiton auth ...`
-- **Framework cible** : Raiton `6.22.0-beta.48` (dernière version publiée) et versions
+- **Framework cible** : Raiton `6.23.2-beta.51` (dernière version publiée) et versions
   ultérieures compatibles, y compris les surfaces `raiton/auth`, `raiton/cqrs`,
   `raiton/queues` et `raiton/graphql`, les plugins décorés et la configuration `orm`
 

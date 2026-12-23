@@ -1,5 +1,5 @@
 import {Authenticate, CurrentUser} from "raiton/auth"
-import {Body, Controllable, Delete, Get, Param, Patch, Post, Req} from "raiton/framework"
+import {Body, Controllable, Delete, Get, Hookable, Param, Patch, Post, Req} from "raiton/framework"
 import {Input} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import type {BusinessAuthContext} from "../types.ts"
@@ -12,6 +12,7 @@ function auth() {
   return AuthRuntime.require()
 }
 
+@Hookable()
 @Controllable("/users")
 @Authenticate("jwt")
 export class AdminUserController {

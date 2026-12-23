@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate, Public} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {AuthRuntime} from "../kernel.ts"
 import {requestContext} from "../http/helpers.ts"
 
@@ -20,6 +21,7 @@ function principalId(principal: AuthPrincipal | null): string {
  * and guard as REST. The Raiton GraphQL plugin owns depth, complexity,
  * introspection and error extension mapping.
  */
+@Hookable()
 @Resolver("AuthQuery")
 @Authenticate("jwt")
 export class AuthGraphQLResolver {

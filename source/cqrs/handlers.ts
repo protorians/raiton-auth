@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {AuthRuntime, type AuthKernel} from "../kernel.ts"
 import {AuthError, AUTH_ERRORS} from "../errors.ts"
 import type {RequestContext} from "../services/identity.ts"
@@ -38,6 +39,7 @@ async function assertOrgCan(auth: AuthKernel, actorId: string | undefined, organ
 
 // Identity ------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.SignUpCommand)
 export class SignUpHandler {
   async handle(message: any) {
@@ -45,6 +47,7 @@ export class SignUpHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SignInCommand)
 export class SignInHandler {
   async handle(message: any) {
@@ -52,6 +55,7 @@ export class SignInHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RefreshSessionCommand)
 export class RefreshSessionHandler {
   async handle(message: any) {
@@ -59,6 +63,7 @@ export class RefreshSessionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.LogoutCommand)
 export class LogoutHandler {
   async handle(message: any) {
@@ -67,6 +72,7 @@ export class LogoutHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeSessionCommand)
 export class RevokeSessionHandler {
   async handle(message: any) {
@@ -75,6 +81,7 @@ export class RevokeSessionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeAllSessionsCommand)
 export class RevokeAllSessionsHandler {
   async handle(message: any) {
@@ -87,6 +94,7 @@ export class RevokeAllSessionsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ChangePasswordCommand)
 export class ChangePasswordHandler {
   async handle(message: any) {
@@ -101,6 +109,7 @@ export class ChangePasswordHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SetPinCommand)
 export class SetPinHandler {
   async handle(message: any) {
@@ -113,6 +122,7 @@ export class SetPinHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyPinCommand)
 export class VerifyPinHandler {
   async handle(message: any) {
@@ -120,6 +130,7 @@ export class VerifyPinHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CompleteMfaCommand)
 export class CompleteMfaHandler {
   async handle(message: any) {
@@ -127,6 +138,7 @@ export class CompleteMfaHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpdateProfileCommand)
 export class UpdateProfileHandler {
   async handle(message: any) {
@@ -134,6 +146,7 @@ export class UpdateProfileHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AdminCreateUserCommand)
 export class AdminCreateUserHandler {
   async handle(message: any) {
@@ -151,6 +164,7 @@ export class AdminCreateUserHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AdminSetUserStatusCommand)
 export class AdminSetUserStatusHandler {
   async handle(message: any) {
@@ -160,6 +174,7 @@ export class AdminSetUserStatusHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AdminDeleteUserCommand)
 export class AdminDeleteUserHandler {
   async handle(message: any) {
@@ -170,6 +185,7 @@ export class AdminDeleteUserHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AdminResetPasswordCommand)
 export class AdminResetPasswordHandler {
   async handle(message: any) {
@@ -179,6 +195,7 @@ export class AdminResetPasswordHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetProfileQuery)
 export class GetProfileHandler {
   async handle(message: any) {
@@ -186,6 +203,7 @@ export class GetProfileHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSessionsQuery)
 export class ListSessionsHandler {
   async handle(message: any) {
@@ -193,6 +211,7 @@ export class ListSessionsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListUsersQuery)
 export class ListUsersHandler {
   async handle(message: any) {
@@ -202,6 +221,7 @@ export class ListUsersHandler {
 
 // Organizations -------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CreateOrganizationCommand)
 export class CreateOrganizationHandler {
   async handle(message: any) {
@@ -209,6 +229,7 @@ export class CreateOrganizationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SwitchOrganizationCommand)
 export class SwitchOrganizationHandler {
   async handle(message: any) {
@@ -216,6 +237,7 @@ export class SwitchOrganizationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.InviteMemberCommand)
 export class InviteMemberHandler {
   async handle(message: any) {
@@ -232,6 +254,7 @@ export class InviteMemberHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AcceptInvitationCommand)
 export class AcceptInvitationHandler {
   async handle(message: any) {
@@ -239,6 +262,7 @@ export class AcceptInvitationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AddMemberCommand)
 export class AddMemberHandler {
   async handle(message: any) {
@@ -254,6 +278,7 @@ export class AddMemberHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RemoveMemberCommand)
 export class RemoveMemberHandler {
   async handle(message: any) {
@@ -269,6 +294,7 @@ export class RemoveMemberHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.TransferOwnershipCommand)
 export class TransferOwnershipHandler {
   async handle(message: any) {
@@ -284,6 +310,7 @@ export class TransferOwnershipHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateApiKeyCommand)
 export class CreateApiKeyHandler {
   async handle(message: any) {
@@ -300,6 +327,7 @@ export class CreateApiKeyHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeApiKeyCommand)
 export class RevokeApiKeyHandler {
   async handle(message: any) {
@@ -315,6 +343,7 @@ export class RevokeApiKeyHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RotateApiKeyCommand)
 export class RotateApiKeyHandler {
   async handle(message: any) {
@@ -329,6 +358,7 @@ export class RotateApiKeyHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SetOrganizationCapabilityCommand)
 export class SetOrganizationCapabilityHandler {
   async handle(message: any) {
@@ -345,6 +375,7 @@ export class SetOrganizationCapabilityHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListOrganizationsQuery)
 export class ListOrganizationsHandler {
   async handle(message: any) {
@@ -352,6 +383,7 @@ export class ListOrganizationsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetCurrentOrganizationQuery)
 export class GetCurrentOrganizationHandler {
   async handle(message: any) {
@@ -359,6 +391,7 @@ export class GetCurrentOrganizationHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListMembersQuery)
 export class ListMembersHandler {
   async handle(message: any) {
@@ -366,6 +399,7 @@ export class ListMembersHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListApiKeysQuery)
 export class ListApiKeysHandler {
   async handle(message: any) {
@@ -375,6 +409,7 @@ export class ListApiKeysHandler {
 
 // Access control ------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CreateRoleCommand)
 export class CreateRoleHandler {
   async handle(message: any) {
@@ -389,6 +424,7 @@ export class CreateRoleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpdateRoleCommand)
 export class UpdateRoleHandler {
   async handle(message: any) {
@@ -404,6 +440,7 @@ export class UpdateRoleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteRoleCommand)
 export class DeleteRoleHandler {
   async handle(message: any) {
@@ -419,6 +456,7 @@ export class DeleteRoleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AssignRoleCommand)
 export class AssignRoleHandler {
   async handle(message: any) {
@@ -433,6 +471,7 @@ export class AssignRoleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeRoleCommand)
 export class RevokeRoleHandler {
   async handle(message: any) {
@@ -448,6 +487,7 @@ export class RevokeRoleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RegisterModuleCommand)
 export class RegisterModuleHandler {
   async handle(message: any) {
@@ -455,6 +495,7 @@ export class RegisterModuleHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListRolesQuery)
 export class ListRolesHandler {
   async handle(message: any) {
@@ -462,6 +503,7 @@ export class ListRolesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.EffectivePermissionsQuery)
 export class EffectivePermissionsHandler {
   async handle(message: any) {
@@ -469,6 +511,7 @@ export class EffectivePermissionsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CompareRolesQuery)
 export class CompareRolesHandler {
   async handle(message: any) {
@@ -476,6 +519,7 @@ export class CompareRolesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ModuleHierarchyQuery)
 export class ModuleHierarchyHandler {
   async handle() {
@@ -485,6 +529,7 @@ export class ModuleHierarchyHandler {
 
 // Preferences ---------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.SetPreferenceCommand)
 export class SetPreferenceHandler {
   async handle(message: any) {
@@ -498,6 +543,7 @@ export class SetPreferenceHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeletePreferenceCommand)
 export class DeletePreferenceHandler {
   async handle(message: any) {
@@ -511,6 +557,7 @@ export class DeletePreferenceHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SetOrganizationPreferenceCommand)
 export class SetOrganizationPreferenceHandler {
   async handle(message: any) {
@@ -524,6 +571,7 @@ export class SetOrganizationPreferenceHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SetSettingCommand)
 export class SetSettingHandler {
   async handle(message: any) {
@@ -536,6 +584,7 @@ export class SetSettingHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SyncPreferencesCommand)
 export class SyncPreferencesHandler {
   async handle(message: any) {
@@ -548,6 +597,7 @@ export class SyncPreferencesHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ImportPreferencesCommand)
 export class ImportPreferencesHandler {
   async handle(message: any) {
@@ -560,6 +610,7 @@ export class ImportPreferencesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListPreferencesQuery)
 export class ListPreferencesHandler {
   async handle(message: any) {
@@ -571,6 +622,7 @@ export class ListPreferencesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ResolveSettingQuery)
 export class ResolveSettingHandler {
   async handle(message: any) {
@@ -582,6 +634,7 @@ export class ResolveSettingHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ExportPreferencesQuery)
 export class ExportPreferencesHandler {
   async handle(message: any) {
@@ -591,6 +644,7 @@ export class ExportPreferencesHandler {
 
 // Federation ----------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.RequestOtpCommand)
 export class RequestOtpHandler {
   async handle(message: any) {
@@ -598,6 +652,7 @@ export class RequestOtpHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyOtpCommand)
 export class VerifyOtpHandler {
   async handle(message: any) {
@@ -605,6 +660,7 @@ export class VerifyOtpHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.EnrollTotpCommand)
 export class EnrollTotpHandler {
   async handle(message: any) {
@@ -612,6 +668,7 @@ export class EnrollTotpHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyTotpEnrollmentCommand)
 export class VerifyTotpEnrollmentHandler {
   async handle(message: any) {
@@ -624,6 +681,7 @@ export class VerifyTotpEnrollmentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.GenerateRecoveryCodesCommand)
 export class GenerateRecoveryCodesHandler {
   async handle(message: any) {
@@ -631,6 +689,7 @@ export class GenerateRecoveryCodesHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RegisterWebAuthnCommand)
 export class RegisterWebAuthnHandler {
   async handle(message: any) {
@@ -639,6 +698,7 @@ export class RegisterWebAuthnHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AuthenticateWebAuthnCommand)
 export class AuthenticateWebAuthnHandler {
   async handle(message: any) {
@@ -646,6 +706,7 @@ export class AuthenticateWebAuthnHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RegisterOAuthClientCommand)
 export class RegisterOAuthClientHandler {
   async handle(message: any) {
@@ -663,6 +724,7 @@ export class RegisterOAuthClientHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AuthorizeOAuthCommand)
 export class AuthorizeOAuthHandler {
   async handle(message: any) {
@@ -677,6 +739,7 @@ export class AuthorizeOAuthHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.GrantOAuthConsentCommand)
 export class GrantOAuthConsentHandler {
   async handle(message: any) {
@@ -685,6 +748,7 @@ export class GrantOAuthConsentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ExchangeOAuthTokenCommand)
 export class ExchangeOAuthTokenHandler {
   async handle(message: any) {
@@ -700,6 +764,7 @@ export class ExchangeOAuthTokenHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeOAuthTokenCommand)
 export class RevokeOAuthTokenHandler {
   async handle(message: any) {
@@ -708,6 +773,7 @@ export class RevokeOAuthTokenHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListMfaMethodsQuery)
 export class ListMfaMethodsHandler {
   async handle(message: any) {
@@ -715,6 +781,7 @@ export class ListMfaMethodsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListOAuthClientsQuery)
 export class ListOAuthClientsHandler {
   async handle(message: any) {
@@ -722,6 +789,7 @@ export class ListOAuthClientsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListOAuthScopesQuery)
 export class ListOAuthScopesHandler {
   async handle() {
@@ -729,6 +797,7 @@ export class ListOAuthScopesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.OAuthDiscoveryQuery)
 export class OAuthDiscoveryHandler {
   async handle() {
@@ -736,6 +805,7 @@ export class OAuthDiscoveryHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.OAuthUserinfoQuery)
 export class OAuthUserinfoHandler {
   async handle(message: any) {
@@ -745,6 +815,7 @@ export class OAuthUserinfoHandler {
 
 // Privacy -------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.PublishDocumentCommand)
 export class PublishDocumentHandler {
   async handle(message: any) {
@@ -758,6 +829,7 @@ export class PublishDocumentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AcceptConsentCommand)
 export class AcceptConsentHandler {
   async handle(message: any) {
@@ -769,6 +841,7 @@ export class AcceptConsentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeConsentCommand)
 export class RevokeConsentHandler {
   async handle(message: any) {
@@ -776,6 +849,7 @@ export class RevokeConsentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RequestExportCommand)
 export class RequestExportHandler {
   async handle(message: any) {
@@ -787,6 +861,7 @@ export class RequestExportHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RequestDeletionCommand)
 export class RequestDeletionHandler {
   async handle(message: any) {
@@ -799,6 +874,7 @@ export class RequestDeletionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CancelPrivacyRequestCommand)
 export class CancelPrivacyRequestHandler {
   async handle(message: any) {
@@ -806,6 +882,7 @@ export class CancelPrivacyRequestHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ExecuteDeletionCommand)
 export class ExecuteDeletionHandler {
   async handle(message: any) {
@@ -817,6 +894,7 @@ export class ExecuteDeletionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PurgeRetentionCommand)
 export class PurgeRetentionHandler {
   async handle(message: any) {
@@ -824,6 +902,7 @@ export class PurgeRetentionHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListDocumentsQuery)
 export class ListDocumentsHandler {
   async handle(message: any) {
@@ -831,6 +910,7 @@ export class ListDocumentsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListConsentsQuery)
 export class ListConsentsHandler {
   async handle(message: any) {
@@ -838,6 +918,7 @@ export class ListConsentsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListPrivacyRequestsQuery)
 export class ListPrivacyRequestsHandler {
   async handle(message: any) {
@@ -845,6 +926,7 @@ export class ListPrivacyRequestsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetPrivacyRequestQuery)
 export class GetPrivacyRequestHandler {
   async handle(message: any) {
@@ -852,6 +934,7 @@ export class GetPrivacyRequestHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.AuditEventsQuery)
 export class AuditEventsHandler {
   async handle(message: any) {
@@ -859,6 +942,7 @@ export class AuditEventsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ActivitiesQuery)
 export class ActivitiesHandler {
   async handle(message: any) {
@@ -866,6 +950,7 @@ export class ActivitiesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.DownloadExportQuery)
 export class DownloadExportHandler {
   async handle(message: any) {

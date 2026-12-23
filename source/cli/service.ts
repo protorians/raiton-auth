@@ -1048,7 +1048,7 @@ export class AuthCliService {
         openapi: "3.1.0",
         info: {
           title: "Raiton Auth",
-          version: "0.1.0",
+          version: "0.1.3",
           description: `Capacités actives: ${config.capabilities.join(", ")}`,
         },
         paths,
@@ -1078,7 +1078,7 @@ export class AuthCliService {
     try {
       const packageJson = JSON.parse(fs.readFileSync(path.join(this.workdir, "package.json"), "utf-8"))
       const installed = packageJson.dependencies?.["@raiton/auth"] ?? packageJson.devDependencies?.["@raiton/auth"] ?? "workspace"
-      const target = options.to ?? "0.1.0"
+      const target = options.to ?? "0.1.3"
       return result(EXIT.success, {
         installed,
         target,

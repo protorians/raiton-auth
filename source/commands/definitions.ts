@@ -63,7 +63,7 @@ export abstract class AuthDomainCommand extends RaitonCommand {
 export class InitCommand extends AuthDomainCommand {
   readonly name = "init"
   readonly description = "Initialise @raiton/auth dans une application Raiton"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -91,7 +91,7 @@ export class InitCommand extends AuthDomainCommand {
 export class AddCommand extends AuthDomainCommand {
   readonly name = "add"
   readonly description = "Active une ou plusieurs capacités"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     this.cli.command(this.name)
@@ -111,7 +111,7 @@ export class AddCommand extends AuthDomainCommand {
 export class RemoveCommand extends AuthDomainCommand {
   readonly name = "remove"
   readonly description = "Désactive une ou plusieurs capacités"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     this.cli.command(this.name)
@@ -131,7 +131,7 @@ export class RemoveCommand extends AuthDomainCommand {
 export class ConfigureCommand extends AuthDomainCommand {
   readonly name = "configure"
   readonly description = "Lit, écrit et valide la configuration"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -158,7 +158,7 @@ export class ConfigureCommand extends AuthDomainCommand {
 export class GenerateCommand extends AuthDomainCommand {
   readonly name = "generate"
   readonly description = "Génère adaptateurs, persistance, stratégies et squelettes"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -221,7 +221,7 @@ export class GenerateCommand extends AuthDomainCommand {
 export class DoctorCommand extends AuthDomainCommand {
   readonly name = "doctor"
   readonly description = "Diagnostique l'installation @raiton/auth"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     this.cli.command(this.name)
@@ -236,7 +236,7 @@ export class DoctorCommand extends AuthDomainCommand {
 export class MigrateCommand extends AuthDomainCommand {
   readonly name = "migrate"
   readonly description = "Planifie et applique les migrations"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -254,7 +254,7 @@ export class MigrateCommand extends AuthDomainCommand {
 export class SeedCommand extends AuthDomainCommand {
   readonly name = "seed"
   readonly description = "Amorce rôles, permissions, racine et administrateur"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     this.cli.command(this.name)
@@ -273,7 +273,7 @@ export class SeedCommand extends AuthDomainCommand {
 export class UserCommand extends AuthDomainCommand {
   readonly name = "user"
   readonly description = "Administration des utilisateurs"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -295,7 +295,7 @@ export class UserCommand extends AuthDomainCommand {
 export class OrganizationCommand extends AuthDomainCommand {
   readonly name = "org"
   readonly description = "Administration des organisations"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -316,7 +316,7 @@ export class OrganizationCommand extends AuthDomainCommand {
 export class InvitationCommand extends AuthDomainCommand {
   readonly name = "invitation"
   readonly description = "Gestion des invitations"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -333,7 +333,7 @@ export class InvitationCommand extends AuthDomainCommand {
 export class RoleCommand extends AuthDomainCommand {
   readonly name = "role"
   readonly description = "Administration des rôles"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -353,7 +353,7 @@ export class RoleCommand extends AuthDomainCommand {
 export class SessionCommand extends AuthDomainCommand {
   readonly name = "session"
   readonly description = "Administration des sessions"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -369,7 +369,7 @@ export class SessionCommand extends AuthDomainCommand {
 export class ApiKeyCommand extends AuthDomainCommand {
   readonly name = "key"
   readonly description = "Administration des clés API"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name).description(this.description)
@@ -386,7 +386,7 @@ export class ApiKeyCommand extends AuthDomainCommand {
 export class OpenApiCommand extends AuthDomainCommand {
   readonly name = "openapi"
   readonly description = "Génère le document OpenAPI des capacités actives"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     this.cli.command(this.name)
@@ -401,7 +401,7 @@ export class OpenApiCommand extends AuthDomainCommand {
 export class CapabilitiesCommand extends AuthDomainCommand {
   readonly name = "capabilities"
   readonly description = "Liste les capacités et permet de les sélectionner"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const command = this.cli.command(this.name)
@@ -427,7 +427,7 @@ export class CapabilitiesCommand extends AuthDomainCommand {
 export class UpgradeCommand extends AuthDomainCommand {
   readonly name = "upgrade"
   readonly description = "Compare la version installée et propose les étapes"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     this.cli.command(this.name)
@@ -456,7 +456,7 @@ const DOMAIN_COMMANDS = [
 export default class AuthCommand extends AuthDomainCommand {
   readonly name = "auth"
   readonly description = "Identité, organisations et contrôle d'accès (@raiton/auth)"
-  readonly version = "0.1.0"
+  readonly version = "0.1.3"
 
   register(): void {
     const auth = this.authParent

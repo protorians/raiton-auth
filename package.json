@@ -1,6 +1,6 @@
 {
   "name": "@raiton/auth",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Identity, organizations and access control for the Raiton framework.",
   "repository": {
     "type": "git",
@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.22.0-beta.48",
+    "raiton": "^6.23.2-beta.51",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -58,6 +58,6 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "raiton": "^6.22.0-beta.48"
+    "raiton": "^6.23.2-beta.51"
   }
 }

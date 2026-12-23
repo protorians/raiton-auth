@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {Every, Scheduler} from "raiton/framework"
+import {Every, Hookable, Scheduler} from "raiton/framework"
 import {Processor, QUEUE_PROCESSOR_METADATA} from "raiton/queues"
 import type {ProcessorMetadataInterface} from "raiton/types"
 import {AuthRuntime} from "./kernel.ts"
@@ -30,6 +30,7 @@ function Process(name: string) {
   }
 }
 
+@Hookable()
 @Scheduler({name: "raiton-auth-maintenance"})
 export class AuthMaintenanceScheduler {
   @Every("15m", {name: "auth:privacy-deletions"})
@@ -64,6 +65,7 @@ export class AuthMaintenanceScheduler {
   }
 }
 
+@Hookable()
 @Processor("auth-notifications", {concurrency: 5, timeoutMs: 30_000})
 export class AuthNotificationProcessor {
   @Process("security-notification")
@@ -104,6 +106,7 @@ export class AuthNotificationProcessor {
   }
 }
 
+@Hookable()
 @Processor("auth-privacy", {concurrency: 1, timeoutMs: 60_000})
 export class AuthPrivacyProcessor {
   @Process("privacy-export")

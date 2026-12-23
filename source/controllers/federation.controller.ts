@@ -1,5 +1,5 @@
 import {Authenticate, CurrentUser, Public} from "raiton/auth"
-import {Body, Controllable, Delete, Get, Param, Patch, Post, Req} from "raiton/framework"
+import {Body, Controllable, Delete, Get, Hookable, Param, Patch, Post, Req} from "raiton/framework"
 import {Input} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import type {BusinessAuthContext} from "../types.ts"
@@ -23,6 +23,7 @@ function auth() {
   return AuthRuntime.require()
 }
 
+@Hookable()
 @Controllable("/auth/otp")
 export class OtpController {
   @Post("/request")
@@ -40,6 +41,7 @@ export class OtpController {
   }
 }
 
+@Hookable()
 @Controllable("/auth/mfa")
 @Authenticate("jwt")
 export class MfaController {
@@ -122,6 +124,7 @@ export class MfaController {
   }
 }
 
+@Hookable()
 @Controllable("/oauth")
 export class OAuthController {
   @Get("/authorize")
@@ -275,6 +278,7 @@ export class OAuthController {
   }
 }
 
+@Hookable()
 @Controllable("/.well-known")
 export class WellKnownController {
   @Get("/openid-configuration")

@@ -4,7 +4,7 @@ import {Command} from "commander"
 import {RaitonCommands, RaitonConfig} from "raiton/core"
 import RaitonAuthCommandsRegistry from "./commands.registry.ts"
 
-const cli = new Command().name("raiton-auth").version("0.1.0")
+const cli = new Command().name("raiton-auth").version("0.1.3")
 
 try {
   await RaitonConfig.sync(process.cwd())

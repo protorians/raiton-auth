@@ -1,5 +1,5 @@
 import {Authenticate, CurrentUser} from "raiton/auth"
-import {Body, Controllable, Delete, Get, Param, Patch, Post, Put, Req} from "raiton/framework"
+import {Body, Controllable, Delete, Get, Hookable, Param, Patch, Post, Put, Req} from "raiton/framework"
 import {Input, Output} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import type {BusinessAuthContext} from "../types.ts"
@@ -19,6 +19,7 @@ function auth() {
   return AuthRuntime.require()
 }
 
+@Hookable()
 @Controllable("/organizations")
 @Authenticate("jwt")
 export class OrganizationController {
@@ -232,6 +233,7 @@ export class OrganizationController {
   }
 }
 
+@Hookable()
 @Controllable("/invitations")
 @Authenticate("jwt")
 export class InvitationController {
